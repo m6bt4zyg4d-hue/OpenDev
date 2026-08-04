@@ -1,4 +1,4 @@
-export type Role = 'owner' | 'admin' | 'moderator' | 'support' | 'user';
+export type Role = 'owner' | 'admin' | 'moderator' | 'helper' | 'partner_manager' | 'support' | 'user';
 export type Visibility = 'public' | 'followers' | 'private';
 export type PostType = 'text' | 'image' | 'video' | 'mixed' | 'quote';
 export type MediaType = 'image' | 'video' | 'audio';
@@ -6,6 +6,50 @@ export type ModerationStatus = 'pending' | 'approved' | 'rejected' | 'escalated'
 export type ReportStatus = 'open' | 'reviewing' | 'resolved' | 'dismissed';
 export type TicketStatus = 'open' | 'pending' | 'resolved' | 'closed';
 export type NotificationType = 'like' | 'comment' | 'follow' | 'repost' | 'mention' | 'message' | 'system' | 'moderation';
+
+
+export type GuildListingType = 'discord_server' | 'discord_bot' | 'creator' | 'streamer' | 'partner';
+export type GuildBadge = 'verified_user' | 'creator' | 'developer' | 'streamer' | 'partner' | 'premium';
+export type SubscriptionPlan = 'guildlist_premium_monthly' | 'guildlist_premium_yearly';
+
+export interface GuildListing {
+  id: string;
+  ownerId: string;
+  type: GuildListingType;
+  name: string;
+  slug: string;
+  logoUrl?: string;
+  bannerUrl?: string;
+  description: string;
+  categories: string[];
+  tags: string[];
+  memberCount?: number;
+  inviteUrl?: string;
+  websiteUrl?: string;
+  supportServerUrl?: string;
+  commands?: string[];
+  platformLinks?: Record<'twitch' | 'youtube' | 'kick' | 'tiktok' | 'website', string | undefined>;
+  verified: boolean;
+  partnerApproved: boolean;
+  upvotes: number;
+  downvotes: number;
+  reviewCount: number;
+  ratingAverage: number;
+  activityScore: number;
+  qualityScore: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface GuildSubscription {
+  id: string;
+  userId: string;
+  plan: SubscriptionPlan;
+  stripeCustomerId: string;
+  stripeSubscriptionId: string;
+  status: 'active' | 'trialing' | 'past_due' | 'canceled' | 'unpaid';
+  currentPeriodEnd: string;
+}
 
 export interface User {
   id: string;

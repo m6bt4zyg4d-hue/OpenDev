@@ -3,7 +3,7 @@ create extension if not exists "pgcrypto";
 create extension if not exists "uuid-ossp";
 create extension if not exists "citext";
 
-create type app_role as enum ('owner', 'admin', 'moderator', 'support', 'user');
+create type app_role as enum ('owner', 'admin', 'moderator', 'helper', 'partner_manager', 'support', 'user');
 create type visibility as enum ('public', 'followers', 'private');
 create type post_type as enum ('text', 'image', 'video', 'mixed', 'quote');
 create type media_type as enum ('image', 'video', 'audio');
@@ -768,3 +768,122 @@ join public.conversation_members cm on cm.conversation_id = c.id
 join public.profiles p on p.id = cm.user_id
 left join public.messages m on m.conversation_id = c.id
 group by c.id, me.last_read_at;
+
+-- GuildList.gg discovery platform schema
+create type guild_listing_type as enum ('discord_server', 'discord_bot', 'creator', 'streamer', 'partner');
+create type guild_subscription_plan as enum ('guildlist_premium_monthly', 'guildlist_premium_yearly');
+create type guild_subscription_status as enum ('active', 'trialing', 'past_due', 'canceled', 'unpaid');
+
+create table public.guild_categories (
+  id uuid primary key default gen_random_uuid(),
+  name text unique not null,
+  slug citext unique not null,
+  description text,
+  created_at timestamptz not null default now()
+);
+
+create table public.guild_listings (
+  id uuid primary key default gen_random_uuid(),
+  owner_id uuid not null references public.profiles(id) on delete cascade,
+  listing_type guild_listing_type not null,
+  name text not null,
+  slug citext unique not null,
+  logo_url text,
+  banner_url text,
+  description text not null,
+  invite_url text,
+  website_url text,
+  support_server_url text,
+  commands text[] not null default '{}',
+  platform_links jsonb not null default '{}'::jsonb,
+  tags text[] not null default '{}',
+  member_count integer,
+  verified boolean not null default false,
+  partner_approved boolean not null default false,
+  upvotes integer not null default 0,
+  downvotes integer not null default 0,
+  review_count integer not null default 0,
+  rating_average numeric(3,2) not null default 0,
+  activity_score numeric(8,2) not null default 0,
+  quality_score numeric(8,2) not null default 0,
+  moderation_status moderation_status not null default 'pending',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  constraint guild_listing_slug_format check (slug ~* '^[a-z0-9-]{3,80}$')
+);
+
+create table public.guild_listing_categories (
+  listing_id uuid references public.guild_listings(id) on delete cascade,
+  category_id uuid references public.guild_categories(id) on delete cascade,
+  primary key (listing_id, category_id)
+);
+
+create table public.guild_listing_votes (
+  listing_id uuid references public.guild_listings(id) on delete cascade,
+  voter_id uuid references public.profiles(id) on delete cascade,
+  value smallint not null check (value in (-1, 1)),
+  created_at timestamptz not null default now(),
+  primary key (listing_id, voter_id)
+);
+
+create table public.guild_listing_reviews (
+  id uuid primary key default gen_random_uuid(),
+  listing_id uuid not null references public.guild_listings(id) on delete cascade,
+  reviewer_id uuid not null references public.profiles(id) on delete cascade,
+  rating smallint not null check (rating between 1 and 5),
+  body text not null,
+  moderation_status moderation_status not null default 'pending',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (listing_id, reviewer_id)
+);
+
+create table public.guild_favorite_listings (
+  listing_id uuid references public.guild_listings(id) on delete cascade,
+  user_id uuid references public.profiles(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (listing_id, user_id)
+);
+
+create table public.guild_profile_badges (
+  profile_id uuid references public.profiles(id) on delete cascade,
+  badge text not null check (badge in ('verified_user','creator','developer','streamer','partner','premium')),
+  awarded_by uuid references public.profiles(id) on delete set null,
+  awarded_at timestamptz not null default now(),
+  primary key (profile_id, badge)
+);
+
+create table public.guild_subscriptions (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  plan guild_subscription_plan not null,
+  stripe_customer_id text not null,
+  stripe_subscription_id text unique not null,
+  status guild_subscription_status not null,
+  current_period_end timestamptz not null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table public.guild_payments (
+  id uuid primary key default gen_random_uuid(),
+  subscription_id uuid references public.guild_subscriptions(id) on delete set null,
+  stripe_payment_intent_id text unique,
+  amount_cents integer not null,
+  currency text not null default 'usd',
+  status text not null,
+  created_at timestamptz not null default now()
+);
+
+alter table public.guild_categories enable row level security;
+alter table public.guild_listings enable row level security;
+alter table public.guild_listing_votes enable row level security;
+alter table public.guild_listing_reviews enable row level security;
+alter table public.guild_favorite_listings enable row level security;
+alter table public.guild_profile_badges enable row level security;
+alter table public.guild_subscriptions enable row level security;
+alter table public.guild_payments enable row level security;
+
+create policy guild_listings_public_read on public.guild_listings for select using (moderation_status = 'approved' or owner_id = auth.uid());
+create policy guild_owner_subscription_read on public.guild_subscriptions for select using (user_id = auth.uid() or exists (select 1 from public.users u where u.id = auth.uid() and u.role = 'owner'));
+create policy guild_owner_payment_read on public.guild_payments for select using (exists (select 1 from public.users u where u.id = auth.uid() and u.role = 'owner'));

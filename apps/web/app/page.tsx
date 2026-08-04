@@ -1,154 +1,100 @@
 import {
   Activity,
-  Apple,
   Bot,
-  Boxes,
-  BrainCircuit,
   CheckCircle2,
-  Cloud,
-  Code2,
   CreditCard,
-  Database,
-  GitBranch,
   Globe2,
-  KanbanSquare,
-  Layers3,
-  LockKeyhole,
-  MonitorSmartphone,
   Rocket,
-  Settings,
   ShieldCheck,
-  Smartphone,
   Sparkles,
-  Store,
-  TerminalSquare,
-  TestTube2,
+  Star,
   Users,
   Wand2
 } from 'lucide-react';
 
-const dashboardItems = [
-  { title: 'Recent Projects', value: '24 active builds', icon: Layers3 },
-  { title: 'Project Library', value: 'Web, mobile, APIs, SaaS', icon: Boxes },
-  { title: 'AI Assistant', value: 'Multi-agent engineering copilot', icon: Bot },
-  { title: 'Templates Marketplace', value: 'Production starters', icon: Store },
-  { title: 'Team Workspaces', value: 'Realtime collaboration', icon: Users },
-  { title: 'Hosting Center', value: 'Edge, databases, APIs', icon: Cloud },
-  { title: 'Deployment Center', value: 'One-click pipelines', icon: Rocket },
-  { title: 'Billing Center', value: 'Plans and usage', icon: CreditCard },
-  { title: 'Account Settings', value: 'Security and preferences', icon: Settings }
+const sections = ['Discord Servers', 'Discord Bots', 'Creators', 'Streamers', 'Partners', 'Trending', 'Categories'];
+const categories = ['Gaming', 'Anime', 'Music', 'AI', 'Education', 'Crypto', 'Roleplay', 'Developer Tools'];
+const listings = [
+  { type: 'Server', name: 'Neon Arena', meta: '248K members · Gaming · Verified', score: '98.4', cta: 'Join server' },
+  { type: 'Bot', name: 'ModForge AI', meta: 'Moderation, tickets, analytics · 4.9 stars', score: '96.8', cta: 'Invite bot' },
+  { type: 'Creator', name: 'LunaCreates', meta: 'YouTube · Twitch · 1.2M followers', score: '95.1', cta: 'View profile' }
 ];
-
-const projectTypes = ['Website', 'Web App', 'iOS App', 'Android App', 'API', 'SaaS Platform', 'AI Application', 'Game'];
-const wizardFields = ['Project Name', 'Description', 'Project Type', 'Features Required', 'Programming Language', 'Database Type', 'Deployment Target'];
-
-const agents = [
-  ['Frontend Engineer', 'Builds UI, layouts, reusable components, and responsive experiences.', Code2],
-  ['Backend Engineer', 'Creates APIs, databases, authentication, queues, and service logic.', Database],
-  ['Mobile Engineer', 'Builds iOS and Android apps with native-quality previews.', Smartphone],
-  ['UI/UX Designer', 'Generates wireframes, design systems, flows, and prototypes.', Wand2],
-  ['QA Engineer', 'Runs tests, finds bugs, and manages regression suites.', TestTube2],
-  ['Security Engineer', 'Scans for vulnerabilities, secrets, policy drift, and threats.', ShieldCheck],
-  ['DevOps Engineer', 'Handles hosting, deployments, observability, scaling, and rollbacks.', Rocket]
-] as const;
-
-const studioPanels = [
-  ['Files', 'Assets', 'Components', 'APIs', 'Databases', 'AI Agents', 'Git', 'Deployments'],
-  ['Code Editor', 'Visual Designer', 'Drag and Drop Builder', 'Live Preview', 'Mobile Preview', 'Web Preview'],
-  ['Terminal', 'Logs', 'Build Output', 'AI Suggestions', 'Error Console']
+const staffRoles = [
+  ['👑 Thomas - Founder', 'Owner', 'Full access to platform settings, revenue, staff, security, and every dashboard.'],
+  ['🛡️ Administrator', 'Admin', 'Manage users, listings, approvals, reports, verification, and categories — never revenue.'],
+  ['🔨 Moderator', 'Moderator', 'Review reports, remove harmful content, resolve community issues, and moderate reviews.'],
+  ['💬 Helper', 'Helper', 'Answer support tickets, guide new members, and escalate problems without admin tools.'],
+  ['🤝 Partner Manager', 'Partner Manager', 'Review partner applications, partner badges, and featured placements without revenue access.']
 ];
+const premiumBenefits = ['Premium badge', 'Profile customization', 'Advanced analytics', 'Creator tools', 'Extra profile modules', 'Priority support'];
 
-const builderSteps = [
-  'Creates requirements',
-  'Creates architecture',
-  'Creates database schema',
-  'Creates frontend and backend',
-  'Creates API routes and authentication',
-  'Creates deployment setup and testing suite'
-];
-
-const milestones = [
-  ['Discovery', 'Requirements, feature scope, data model'],
-  ['Architecture', 'Services, AI agents, infrastructure plan'],
-  ['Build', 'Frontend, backend, mobile, APIs, tests'],
-  ['Launch', 'Security review, deployment, app store package']
-];
-
-const securityFeatures = ['Data Encryption', 'Secure Authentication', 'Role-Based Access Control', 'Audit Logs', 'API Key Management', 'Backups', 'Threat Detection'];
-const hostingFeatures = ['One Click Deployment', 'SSL Certificates', 'Domain Management', 'Analytics', 'Monitoring', 'Auto Scaling', 'CDN Support'];
-
-export default function OpenDevHomePage() {
+export default function GuildListHomePage() {
   return (
-    <main className="opendev-shell">
-      <section className="opendev-hero">
-        <nav className="opendev-topbar" aria-label="OpenDev navigation">
-          <div className="opendev-brand"><Sparkles size={22} /> OpenDev</div>
-          <div className="opendev-navlinks"><a href="#studio">Studio</a><a href="#agents">AI Agents</a><a href="#hosting">Hosting</a><a href="#billing">Billing</a></div>
-          <a className="opendev-cta" href="#wizard">Start building</a>
+    <main className="guild-shell">
+      <section className="guild-hero">
+        <nav className="guild-topbar" aria-label="GuildList navigation">
+          <a className="guild-brand" href="#top"><Sparkles size={22} /> GuildList.gg</a>
+          <div className="guild-navlinks">{sections.map((section) => <a key={section} href={`#${section.toLowerCase().replaceAll(' ', '-')}`}>{section}</a>)}</div>
+          <a className="guild-cta" href="#submit">Submit listing</a>
         </nav>
-        <div className="opendev-hero-grid">
+
+        <div className="guild-hero-grid" id="top">
           <div>
-            <p className="opendev-kicker">AI-powered software development platform</p>
-            <h1>Build, host, deploy, and publish every kind of software from one intelligent workspace.</h1>
-            <p className="opendev-lede">OpenDev combines Xcode, VS Code, GitHub, Replit, Figma, and a team of AI software engineers into a production-ready SaaS command center.</p>
-            <div className="opendev-actions"><a className="opendev-primary" href="#builder"><BrainCircuit size={18} /> Build with AI</a><a className="opendev-secondary" href="#dashboard"><MonitorSmartphone size={18} /> View dashboard</a></div>
+            <p className="guild-kicker">Discord discovery and creator growth</p>
+            <h1>The premium ecosystem for communities, bots, creators, and streamers.</h1>
+            <p className="guild-lede">GuildList.gg helps people discover high-quality Discord servers, trusted bots, verified partners, and online creators through ranked listings, reviews, votes, and professional profiles.</p>
+            <div className="guild-actions"><a className="guild-primary" href="#trending"><Rocket size={18} /> Explore trending</a><a className="guild-secondary" href="#premium"><CreditCard size={18} /> GuildList Premium</a></div>
           </div>
-          <div className="opendev-command-card">
-            <div className="opendev-window-bar"><span /><span /><span /></div>
-            <code>Build a food delivery app with auth, maps, payments, admin analytics, iOS, Android, and production deployment.</code>
-            <div className="opendev-progress"><span style={{ width: '72%' }} /></div>
-            <p>AI architecture complete · schema generated · frontend in progress</p>
+          <div className="guild-command-card" aria-label="Platform preview">
+            <div className="guild-window-bar"><span /><span /><span /></div>
+            <div className="guild-rank-card"><strong>#1 Neon Arena</strong><span>+18,420 votes · 4.9 reviews · 248K members</span></div>
+            <div className="guild-vote-row"><button>▲ Upvote</button><button>▼ Downvote</button><span>Quality score 98.4</span></div>
+            <p>Ranking combines votes, reviews, activity, verification, and quality signals.</p>
           </div>
         </div>
       </section>
 
-      <section id="dashboard" className="opendev-section">
-        <div className="opendev-section-heading"><p>MAIN DASHBOARD</p><h2>A premium dark command center for your entire software portfolio.</h2></div>
-        <div className="opendev-dashboard-grid">{dashboardItems.map(({ title, value, icon: Icon }) => <article key={title} className="opendev-card"><Icon size={22} /><h3>{title}</h3><p>{value}</p></article>)}</div>
+      <section id="trending" className="guild-section">
+        <div className="guild-section-heading"><p>TRENDING DISCOVERY</p><h2>One destination for servers, bots, creators, streamers, partners, and categories.</h2></div>
+        <div className="guild-listing-grid">{listings.map((item) => <article key={item.name} className="guild-card"><span className="guild-pill">{item.type}</span><h3>{item.name}</h3><p>{item.meta}</p><div className="guild-score"><strong>{item.score}</strong><span>quality score</span></div><button>{item.cta}</button></article>)}</div>
       </section>
 
-      <section id="wizard" className="opendev-section opendev-two-col">
-        <div><p className="opendev-kicker">PROJECT CREATION</p><h2>Launch anything: websites, apps, APIs, SaaS, AI products, and games.</h2><div className="opendev-chip-grid">{projectTypes.map((type) => <span key={type}>{type}</span>)}</div></div>
-        <form className="opendev-wizard">{wizardFields.map((field) => <label key={field}>{field}<input placeholder={`Enter ${field.toLowerCase()}`} /></label>)}<button type="button">Generate project plan</button></form>
+      <section id="discord-servers" className="guild-section guild-two-col">
+        <div><p className="guild-kicker">SERVER LISTINGS</p><h2>Verified community pages built for owners and members.</h2><p className="guild-muted">Server owners can submit branded pages with logos, banners, descriptions, invite buttons, tags, categories, member counts, owner profiles, reviews, and verification badges.</p></div>
+        <div className="guild-checklist"><p><CheckCircle2 size={18} /> Reddit-style upvotes and downvotes</p><p><CheckCircle2 size={18} /> Reviews, activity, and quality-score ranking</p><p><CheckCircle2 size={18} /> Anti-spam and moderation queues</p><p><CheckCircle2 size={18} /> Save favorites and follow owners</p></div>
       </section>
 
-      <section id="studio" className="opendev-section">
-        <div className="opendev-section-heading"><p>OPENDEV STUDIO</p><h2>A professional AI IDE with code, visual design, previews, terminal, logs, and deployments.</h2></div>
-        <div className="opendev-studio"><aside>{studioPanels[0].map((item) => <span key={item}>{item}</span>)}</aside><div className="opendev-editor"><div className="opendev-tabs">{studioPanels[1].map((item) => <b key={item}>{item}</b>)}</div><pre>{`export async function deploy(project) {\n  await ai.review(project);\n  await tests.run();\n  return hosting.publish(project);\n}`}</pre><div className="opendev-preview"><Globe2 /> Live responsive preview</div></div><footer>{studioPanels[2].map((item) => <span key={item}><TerminalSquare size={15} /> {item}</span>)}</footer></div>
+      <section id="discord-bots" className="guild-section guild-two-col reverse">
+        <div className="guild-checklist"><p><Bot size={18} /> Bot logo, description, commands, website, support server, reviews, and ratings</p><p><Globe2 size={18} /> Secure invite bot calls through Discord OAuth/API flows</p><p><Users size={18} /> Developer profiles with badges, social links, and support communities</p></div>
+        <div><p className="guild-kicker">BOT MARKETPLACE</p><h2>Help developers grow useful Discord tools with trust signals.</h2><p className="guild-muted">Bot pages highlight commands, ratings, support links, and developer ownership so server admins can choose reliable tooling.</p></div>
       </section>
 
-      <section id="agents" className="opendev-section">
-        <div className="opendev-section-heading"><p>AI AGENTS</p><h2>Assign tasks to specialized engineers, designers, QA, security, and DevOps agents.</h2></div>
-        <div className="opendev-agent-grid">{agents.map(([name, desc, Icon]) => <article key={name} className="opendev-card"><Icon size={24} /><h3>{name}</h3><p>{desc}</p><button>Assign task</button></article>)}</div>
+      <section id="creators" className="guild-section">
+        <div className="guild-section-heading"><p>CREATORS & STREAMERS</p><h2>Creator pages for Twitch, YouTube, Kick, TikTok, and community links.</h2></div>
+        <div className="guild-dashboard-grid"><article className="guild-card"><Users /><h3>GuildList profiles</h3><p>Avatar, banner, bio, followers, badges, favorite communities, votes, and reviews.</p></article><article className="guild-card"><Star /><h3>Featured creators</h3><p>Promote quality creators and streamers with featured placement and partner badges.</p></article><article className="guild-card"><Wand2 /><h3>Growth tools</h3><p>Custom links, social hubs, profile modules, and analytics for audience growth.</p></article></div>
       </section>
 
-      <section id="builder" className="opendev-section opendev-two-col">
-        <div><p className="opendev-kicker">AI APP BUILDER</p><h2>Type “Build a marketplace app” and OpenDev produces a complete delivery plan and codebase.</h2><div className="opendev-prompts"><span>Build a social network.</span><span>Build a fitness tracker.</span><span>Build a SaaS analytics platform.</span></div></div>
-        <div className="opendev-checklist">{builderSteps.map((step) => <p key={step}><CheckCircle2 size={18} /> {step}</p>)}</div>
+      <section id="premium" className="guild-section">
+        <div className="guild-section-heading"><p>GUILDLIST PREMIUM</p><h2>Secure Stripe subscriptions without storing payment passwords.</h2></div>
+        <div className="guild-pricing"><article><h3>Premium Monthly</h3><strong>$20/mo</strong><p>{premiumBenefits.join(' · ')}</p></article><article className="featured"><h3>Premium Yearly</h3><strong>$199.99/yr</strong><p>All monthly benefits with annual savings for serious creators, developers, and communities.</p></article></div>
       </section>
 
-      <section className="opendev-section opendev-two-col">
-        <div><p className="opendev-kicker">PROJECT TIMELINE</p><h2>AI estimates duration, milestones, roadmap, task board, and development status.</h2><div className="opendev-progress big"><span style={{ width: '46%' }} /></div><p className="opendev-muted">Small: hours-days · Medium: days-weeks · Large: weeks-months · Enterprise: months</p></div>
-        <div className="opendev-roadmap">{milestones.map(([name, desc]) => <article key={name}><KanbanSquare size={18} /><b>{name}</b><p>{desc}</p></article>)}</div>
+      <section id="partners" className="guild-section guild-two-col">
+        <div><p className="guild-kicker">PARTNER SYSTEM</p><h2>Verified partners with approval workflows and featured placement.</h2><p className="guild-muted">Partner profiles include badges, descriptions, websites, social links, and admin-approved visibility.</p></div>
+        <div className="guild-chip-grid">{categories.map((category) => <span key={category}>{category}</span>)}</div>
       </section>
 
-      <section id="hosting" className="opendev-section opendev-three-col">
-        <article className="opendev-card"><GitBranch /><h3>Version Control</h3><p>Git integration, commit history, branching, rollback, pull requests, and collaboration reviews.</p></article>
-        <article className="opendev-card"><Cloud /><h3>Hosting Platform</h3><p>{hostingFeatures.join(' · ')}</p></article>
-        <article className="opendev-card"><Apple /><h3>App Store Publishing</h3><p>Icons, screenshots, descriptions, privacy policies, terms, release notes, and Apple App Store / Google Play submission guidance.</p></article>
+      <section className="guild-section">
+        <div className="guild-section-heading"><p>DASHBOARDS & PERMISSIONS</p><h2>Separate staff operations from a private owner-only money panel.</h2></div>
+        <div className="guild-admin-layout"><div className="guild-owner-panel"><ShieldCheck /><h3>Owner Revenue Dashboard</h3><p>Only the Owner role can access revenue, subscriptions, payments, analytics, financial reports, payment information, and bank settings.</p></div><div className="guild-role-list">{staffRoles.map(([name, role, desc]) => <article key={role}><b>{name}</b><span>{role}</span><p>{desc}</p></article>)}</div></div>
       </section>
 
-      <section className="opendev-section opendev-two-col">
-        <div><p className="opendev-kicker">COLLABORATION & AUTH</p><h2>Shared workspaces, realtime editing, chat, comments, notifications, permissions, email, Google, GitHub, reset, and 2FA.</h2></div>
-        <div className="opendev-checklist">{securityFeatures.map((item) => <p key={item}><LockKeyhole size={18} /> {item}</p>)}</div>
+      <section id="submit" className="guild-section guild-two-col">
+        <div><p className="guild-kicker">PRODUCTION STACK</p><h2>Next.js, React, Tailwind CSS, Node.js, database security, Discord API, and Stripe.</h2><p className="guild-muted">Protected routes, secure authentication, role permissions, anti-spam controls, database policies, and clean scalable modules support a production-ready launch.</p></div>
+        <form className="guild-submit"><label>Listing type<select><option>Discord Server</option><option>Discord Bot</option><option>Creator</option><option>Streamer</option><option>Partner</option></select></label><label>Name<input placeholder="Your server, bot, or creator name" /></label><label>Category<input placeholder="Gaming, AI, Music, Education…" /></label><button type="button">Start submission</button></form>
       </section>
 
-      <section id="billing" className="opendev-section">
-        <div className="opendev-section-heading"><p>BILLING SYSTEM</p><h2>Secure subscriptions with payment processing and platform-compliant in-app purchases where required.</h2></div>
-        <div className="opendev-pricing"><article><h3>Free</h3><strong>$0</strong><p>3 active projects · Limited AI usage · Basic hosting</p></article><article className="featured"><h3>Pro Monthly</h3><strong>$10.99/mo</strong><p>Unlimited projects · Advanced AI agents · Premium hosting · Priority build queue</p></article><article><h3>Pro Yearly</h3><strong>$100.99/yr</strong><p>Everything in Pro Monthly · Annual savings</p></article></div>
-      </section>
-
-      <section className="opendev-footer"><Activity /> Next.js · React · TypeScript · Tailwind CSS · Node.js · PostgreSQL · Docker · Kubernetes · Multi-Agent AI</section>
+      <section className="guild-footer"><Activity /> GuildList.gg · Discover communities, tools, creators, and streamers</section>
     </main>
   );
 }
