@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08090d">
+<title>VTA ELITE MOBILE</title>
+<style>
+:root{color-scheme:dark;--bg:#08090d;--panel:#12141b;--line:#262a35;--muted:#9299a8;--white:#f6f7fb;--accent:#a9ff55}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{min-height:100dvh;background:radial-gradient(ellipse at 50% -20%,#1c2530 0,transparent 55%),var(--bg)}button{font:inherit;color:inherit;cursor:pointer}.launch-wrap{min-height:100dvh;display:grid;place-items:center}.launcher{width:66px;height:66px;border-radius:50%;border:1px solid #596171;background:#171b24;box-shadow:0 0 28px #a9ff5522,inset 0 0 0 5px #ffffff08;display:grid;place-items:center;font-weight:800;letter-spacing:-1px;color:var(--accent);font-size:19px}.hint{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:var(--muted);font-size:12px;letter-spacing:.12em}.screen{display:none;position:fixed;inset:0;overflow:auto;background:linear-gradient(180deg,#10131b,#08090d 40%);padding:calc(18px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));z-index:5}.screen.open{display:block}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}.brand{font-size:12px;letter-spacing:.22em;color:var(--muted);font-weight:700}.brand b{display:block;color:var(--white);font-size:21px;letter-spacing:.04em;margin-top:5px}.close{width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:#171a23;font-size:22px}.status{border:1px solid #343b2b;background:linear-gradient(110deg,#182016,#12151a);border-radius:18px;padding:17px;margin-bottom:22px}.status small{color:var(--muted);letter-spacing:.12em;font-size:10px}.status strong{display:block;font-size:22px;margin:6px 0}.status span{color:var(--accent);font-size:12px}.section-title{font-size:11px;letter-spacing:.17em;color:var(--muted);margin:23px 2px 10px}.item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:15px;margin:9px 0}.item strong{display:block;font-size:14px}.item small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.switch{width:48px;height:28px;border:0;border-radius:30px;background:#343946;padding:3px;flex:none;transition:.2s}.switch:after{content:"";display:block;width:22px;height:22px;background:#fff;border-radius:50%;transition:.2s}.switch[aria-checked=true]{background:var(--accent)}.switch[aria-checked=true]:after{transform:translateX(20px);background:#10130b}.footer{color:#737b8a;font-size:11px;text-align:center;padding:25px 5px 10px;line-height:1.6}
+</style>
+</head>
+<body>
+<main class="launch-wrap" id="home"><button class="launcher" id="launch" aria-label="Open VTA Elite">V</button><div class="hint">VTA ELITE MOBILE · TAP TO OPEN</div></main>
+<section class="screen" id="panel" aria-label="VTA Elite control panel">
+<header class="top"><div class="brand">VTA CONTROL<b>ELITE MOBILE</b></div><button class="close" id="close" aria-label="Close menu">×</button></header>
+<div class="status"><small>CONTROL CENTER</small><strong>VTA ELITE</strong><span id="count">0 FEATURES ENABLED</span></div>
+<div class="section-title">PLAYER</div>
+<div class="item"><div><strong>Player HUD</strong><small>Show player information panel</small></div><button class="switch" role="switch" aria-checked="false"></button></div>
+<div class="item"><div><strong>Waypoint Display</strong><small>Show waypoint information</small></div><button class="switch" role="switch" aria-checked="false"></button></div>
+<div class="item"><div><strong>Vehicle HUD</strong><small>Show vehicle status panel</small></div><button class="switch" role="switch" aria-checked="false"></button></div>
+<div class="section-title">INTERFACE</div>
+<div class="item"><div><strong>Compact Interface</strong><small>Use a reduced HUD layout</small></div><button class="switch" role="switch" aria-checked="false"></button></div>
+<div class="item"><div><strong>Dark Theme</strong><small>Keep the control panel dark</small></div><button class="switch" role="switch" aria-checked="true"></button></div>
+<div class="item"><div><strong>Notifications</strong><small>Show interface notifications</small></div><button class="switch" role="switch" aria-checked="true"></button></div>
+<div class="section-title">QUICK SETTINGS</div>
+<div class="item"><div><strong>Show Status Bar</strong><small>Display status indicators</small></div><button class="switch" role="switch" aria-checked="false"></button></div>
+<div class="item"><div><strong>Performance Display</strong><small>Show performance information</small></div><button class="switch" role="switch" aria-checked="false"></button></div>
+<div class="footer">VTA ELITE MOBILE<br>These switches currently control this web interface only. Connecting them to in-game features requires a supported VTA game integration.</div>
+</section>
+<script>
+const panel=document.getElementById('panel'),home=document.getElementById('home');
+document.getElementById('launch').addEventListener('click',()=>panel.classList.add('open'));
+document.getElementById('close').addEventListener('click',()=>panel.classList.remove('open'));
+const switches=[...document.querySelectorAll('.switch')];
+function update(){const n=switches.filter(s=>s.getAttribute('aria-checked')==='true').length;document.getElementById('count').textContent=n+' FEATURES ENABLED'}
+switches.forEach(s=>s.addEventListener('click',()=>{s.setAttribute('aria-checked',s.getAttribute('aria-checked')!=='true'?'true':'false');update()}));update();
+</script>
+</body></html>
